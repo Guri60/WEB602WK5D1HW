@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Validator</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Vue CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+
+    <style>
+        .has_required {
+            text-decoration: line-through;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-6 my-5">
+
+                <password-helper inline-template>
+                    <div class="form-group mb-3">
+
+                        <label class="form-label">Password</label>
+
+                        <input
+                            type="password"
+                            class="form-control"
+                            v-model="password"
+                            placeholder="Enter password"
+                        >
+
+                        <div class="mt-3">
+                            <span :class="has_lowercase ? 'has_required' : ''">
+                                Contains lowercase letter
+                            </span>
+                            <br>
+
+                            <span :class="has_uppercase ? 'has_required' : ''">
+                                Contains uppercase letter
+                            </span>
+                            <br>
+
+                            <span :class="has_number ? 'has_required' : ''">
+                                Contains a number
+                            </span>
+                            <br>
+
+                            <span :class="has_special ? 'has_required' : ''">
+                                Contains a special character
+                            </span>
+                            <br>
+
+                            <span :class="has_length ? 'has_required' : ''">
+                                At least 8 characters
+                            </span>
+                        </div>
+
+                    </div>
+                </password-helper>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vue Script -->
+<script>
+
+Vue.component('password-helper', {
+    data() {
+        return {
+            password: '',
+            has_lowercase: false,
+            has_uppercase: false,
+            has_number: false,
+            has_special: false,
+            has_length: false
+        };
+    },
+
+    watch: {
+        password(value) {
+
+            this.has_lowercase = /[a-z]/.test(value);
+
+            this.has_uppercase = /[A-Z]/.test(value);
+
+            this.has_number = /[0-9]/.test(value);
+
+            this.has_special = /[!@#$%^&*(),.?":{}|<>]/.test(value);
+
+            this.has_length = value.length >= 8;
+        }
+    }
+});
+
+new Vue({
+    el: '#app'
+});
+
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
